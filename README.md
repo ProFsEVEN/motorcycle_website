@@ -41,4 +41,4 @@ Projeyi yerel ortamınızda çalıştırmak için:
 - ASP.NET Core
 - C#
 - HTML/CSS
-- Bootstrap (varsa)
+- Bootstrap
