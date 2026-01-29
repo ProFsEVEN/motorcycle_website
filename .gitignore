@@ -1,0 +1,11 @@
+# ASP.NET Core
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+web2site.sln.docstates
+appsettings.Development.json
+secrets.json
+TestResults/

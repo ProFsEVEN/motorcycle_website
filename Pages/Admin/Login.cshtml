@@ -1,0 +1,56 @@
+@page
+@model web2site.Pages.Admin.LoginModel
+@{
+    ViewData["Title"] = "Yönetim Girişi";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 15px 15px 0 0;">
+                    <i class="fas fa-lock fa-3x text-warning mb-3"></i>
+                    <h3 class="text-white mb-0">Yönetim Paneli</h3>
+                    <small class="text-white-50">Giriş yapmak için bilgilerinizi girin</small>
+                </div>
+                <div class="card-body p-4">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>@Model.ErrorMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    
+                    <form method="post">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user me-2 text-primary"></i>Kullanıcı Adı
+                            </label>
+                            <input type="text" class="form-control form-control-lg" 
+                                   asp-for="Username" placeholder="Kullanıcı adınızı girin" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-key me-2 text-primary"></i>Şifre
+                            </label>
+                            <input type="password" class="form-control form-control-lg" 
+                                   asp-for="Password" placeholder="Şifrenizi girin" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light" style="border-radius: 0 0 15px 15px;">
+                    <a asp-page="/Index" class="text-decoration-none">
+                        <i class="fas fa-arrow-left me-1"></i> Ana Sayfaya Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

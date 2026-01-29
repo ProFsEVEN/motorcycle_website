@@ -1,0 +1,97 @@
+@page "{id}"
+@model web2site.Pages.DetailsModel 
+@{
+    ViewData["Title"] = Model.Moto.Model;
+}
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="display-4 fw-bold mb-0">@Model.Moto.Brand <span class="text-primary">@Model.Moto.Model</span></h1>
+            <span class="badge bg-dark text-uppercase">@Model.Moto.Category</span>
+            <span class="badge bg-secondary">@Model.Moto.Year Model</span>
+        </div>
+        <h2 class="text-success fw-bold display-5">@Model.Moto.Price.ToString("N0") ₺</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <div class="card border-0 shadow-lg overflow-hidden rounded-4">
+                <img src="@Model.Moto.ImageUrl" class="img-fluid" alt="@Model.Moto.Model" style="object-fit: cover; min-height: 400px;">
+            </div>
+            
+            <div class="mt-4 p-4 bg-white rounded shadow-sm border-start border-4 border-primary">
+                <h4 class="fw-bold">Editörün Yorumu</h4>
+                <p class="lead text-muted mb-0">@Model.Moto.Description</p>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            
+            <div class="row row-cols-2 g-3 mb-4">
+                <div class="col">
+                    <div class="p-3 border rounded bg-white text-center shadow-sm">
+                        <i class="fas fa-tachometer-alt fa-2x text-primary mb-2"></i>
+                        <h5 class="fw-bold mb-0">@Model.Moto.EngineCC cc</h5>
+                        <small class="text-muted">Motor Hacmi</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 border rounded bg-white text-center shadow-sm">
+                        <i class="fas fa-horse-head fa-2x text-primary mb-2"></i>
+                        <h5 class="fw-bold mb-0">@Model.Moto.HorsePower hp</h5>
+                        <small class="text-muted">Güç</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 border rounded bg-white text-center shadow-sm">
+                        <i class="fas fa-weight-hanging fa-2x text-primary mb-2"></i>
+                        <h5 class="fw-bold mb-0">@Model.Moto.Weight kg</h5>
+                        <small class="text-muted">Ağırlık</small>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 border rounded bg-white text-center shadow-sm">
+                        <i class="fas fa-calendar-alt fa-2x text-primary mb-2"></i>
+                        <h5 class="fw-bold mb-0">@Model.Moto.Year</h5>
+                        <small class="text-muted">Model Yılı</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fas fa-list me-2"></i> Teknik Özellikler
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Marka</span>
+                        <span class="fw-bold">@Model.Moto.Brand</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Model</span>
+                        <span class="fw-bold">@Model.Moto.Model</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Kategori</span>
+                        <span class="fw-bold">@Model.Moto.Category</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted">Garanti</span>
+                        <span class="fw-bold">2 Yıl</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a href="@Model.Moto.PurchaseUrl" target="_blank" class="btn btn-primary btn-lg shadow">
+                  <i class="fas fa-external-link-alt me-2"></i> Resmi Siteden Satın Al
+                </a>
+                <a asp-page="/Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Listeye Dön
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

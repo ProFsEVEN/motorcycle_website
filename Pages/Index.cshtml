@@ -1,0 +1,72 @@
+﻿@page
+@model web2site.Pages.IndexModel
+@{
+    ViewData["Title"] = "Vitrin";
+}
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold">Hayalindeki Motoru Bul</h1>
+        <p class="lead text-white-50">En yeni modeller, en iyi incelemeler MotoPost'ta.</p>
+        <a href="#vitrin" class="btn btn-primary btn-lg mt-3 shadow">Modelleri Keşfet</a>
+    </div>
+</div>
+
+<div class="container" id="vitrin">
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+        <a asp-page="/Index" asp-route-SelectedBrand="" 
+           class="btn @(string.IsNullOrEmpty(Model.SelectedBrand) ? "btn-dark" : "btn-outline-secondary") rounded-pill px-4">
+           Tümü
+        </a>
+        
+        @foreach(var brand in Model.Brands)
+        {
+            <a asp-page="/Index" asp-route-SelectedBrand="@brand" 
+               class="btn @(Model.SelectedBrand == brand ? "btn-dark" : "btn-outline-secondary") rounded-pill px-4">
+               @brand
+            </a>
+        }
+
+    </div>
+
+    <div class="row">
+        @if(Model.Motorcycles.Count == 0)
+        {
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h3 class="text-muted">Aradığınız kriterde motor bulunamadı.</h3>
+            </div>
+        }
+
+        @foreach(var moto in Model.Motorcycles)
+        {
+            <div class="col-md-4 mb-5">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        <img src="@moto.ImageUrl" class="card-img-top" alt="@moto.Model">
+                        @if(moto.IsFeatured)
+                        {
+                            <span class="position-absolute top-0 start-0 m-3 badge bg-warning text-dark shadow">
+                                <i class="fas fa-star"></i> Öne Çıkan
+                            </span>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge-brand">@moto.Brand</span>
+                            <small class="text-muted"><i class="fas fa-tag"></i> Stokta</small>
+                        </div>
+                        <h5 class="card-title fw-bold">@moto.Model</h5>
+                        <p class="card-text text-muted text-truncate">@moto.Description</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <h4 class="text-primary mb-0">@moto.Price.ToString("N0") ₺</h4>
+                            <a asp-page="/Details" asp-route-id="@moto.Id" class="btn btn-outline-primary btn-sm">
+                                İncele <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

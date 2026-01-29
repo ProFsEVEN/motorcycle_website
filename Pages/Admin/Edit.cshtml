@@ -1,0 +1,74 @@
+@page "{id}"
+@model web2site.Pages.Admin.EditModel
+@{
+    ViewData["Title"] = "Motoru Düzenle";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-warning text-dark py-3">
+                    <h4 class="mb-0"><i class="fas fa-pen me-2"></i>Motoru Düzenle</h4>
+                </div>
+                <div class="card-body p-4 bg-light">
+                    
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <form method="post">
+                        <input type="hidden" asp-for="Moto.Id" />
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Marka</label>
+                                <input asp-for="Moto.Brand" class="form-control shadow-sm" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Model</label>
+                                <input asp-for="Moto.Model" class="form-control shadow-sm" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Fiyat (TL)</label>
+                            <input asp-for="Moto.Price" type="number" class="form-control shadow-sm" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Açıklama</label>
+                            <textarea asp-for="Moto.Description" class="form-control shadow-sm" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Resim URL</label>
+                            <input asp-for="Moto.ImageUrl" class="form-control shadow-sm" />
+                        </div>
+
+                        <div class="mb-3">
+                           <label class="form-label fw-bold">Satış Sayfası Linki</label>
+                           <input asp-for="Moto.PurchaseUrl" class="form-control" />
+                        </div>
+                        
+                        @if(!string.IsNullOrEmpty(Model.Moto.ImageUrl))
+                        {
+                            <div class="mb-3 p-2 border rounded bg-white text-center">
+                                <img src="@Model.Moto.ImageUrl" height="150" class="rounded" />
+                                <div class="small text-muted mt-1">Mevcut Resim</div>
+                            </div>
+                        }
+
+                        <div class="form-check form-switch mb-4">
+                            <input asp-for="Moto.IsFeatured" class="form-check-input" type="checkbox" role="switch">
+                            <label class="form-check-label fw-bold">Öne Çıkanlarda Göster</label>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg shadow">Güncellemeyi Kaydet</button>
+                            <a asp-page="/Admin/Index" class="btn btn-outline-secondary">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

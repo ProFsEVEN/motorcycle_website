@@ -1,0 +1,87 @@
+@page
+@model web2site.Pages.Admin.CreateModel
+@{
+    ViewData["Title"] = "Yeni Motor Ekle";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0">Yeni Motor Ekle</h4>
+        </div>
+        <div class="card-body p-4 bg-light">
+            
+            <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Marka</label>
+                        <input asp-for="NewMoto.Brand" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Model</label>
+                        <input asp-for="NewMoto.Model" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Yıl</label>
+                        <input asp-for="NewMoto.Year" type="number" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">CC</label>
+                        <input asp-for="NewMoto.EngineCC" type="number" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">HP</label>
+                        <input asp-for="NewMoto.HorsePower" type="number" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Ağırlık</label>
+                        <input asp-for="NewMoto.Weight" type="number" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kategori</label>
+                    <select asp-for="NewMoto.Category" class="form-select">
+                        <option value="Naked">Naked</option>
+                        <option value="Racing">Racing</option>
+                        <option value="Scooter">Scooter</option>
+                        <option value="Enduro">Enduro</option>
+                        <option value="Touring">Touring</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Fiyat</label>
+                    <input asp-for="NewMoto.Price" type="number" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Açıklama</label>
+                    <textarea asp-for="NewMoto.Description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Resim URL</label>
+                    <input asp-for="NewMoto.ImageUrl" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Satış Sayfası Linki (Markanın Sitesi)</label>
+                    <input asp-for="NewMoto.PurchaseUrl" class="form-control" placeholder="https://www.yamaha-motor.eu/..." />
+                </div>
+
+                <div class="form-check form-switch mb-4">
+                    <input asp-for="NewMoto.IsFeatured" class="form-check-input" type="checkbox" role="switch">
+                    <label class="form-check-label">Vitrin'de Göster</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">Kaydet</button>
+            </form>
+        </div>
+    </div>
+</div>
